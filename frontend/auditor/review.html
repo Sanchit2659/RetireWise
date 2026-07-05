@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit Review Queue – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <h2 style="margin-bottom:4px">Portfolio Reconciliation Statement Review</h2>
+      <p class="text-muted" style="margin-bottom:20px">Cross-examine reported balances against live asset transactions and ledger entries.</p>
+
+      <!-- Report Selector -->
+      <div class="card mb-16">
+        <h3 style="margin-bottom:16px">Select Report for Verification</h3>
+        <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px" class="form-group" style="margin-bottom:0">
+            <select class="form-control no-icon" id="reportSelect">
+              <option value="">— Choose a Pending Statement to Reconcile —</option>
+              <option value="REP002">REP002 – LIC Pension Fund – Q1 2026 Gov Bonds Mandate</option>
+              <option value="REP001">REP001 – SBI Pension Funds – Q1 2026 Equity Report</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="loadReport()">Load Statement</button>
+        </div>
+      </div>
+
+      <!-- Report Detail (hidden until loaded) -->
+      <div id="reportDetail" style="display:none">
+        <div class="card mb-16">
+          <div class="flex-between mb-16">
+            <div><h3 id="reportTitle">REP002 – Q1 2026 Government Bonds Mandate</h3><div class="text-muted text-sm" id="reportMeta">LIC Pension Fund &nbsp;|&nbsp; Jan 2026 – Mar 2026 &nbsp;|&nbsp; Assigned: Deloitte</div></div>
+            <span class="badge badge-red">Flagged</span>
+          </div>
+
+          <div class="stats-grid stats-grid-4 mb-16">
+            <div class="stat-card"><div class="label">Reported Net Assets</div><div class="value">₹ 12,50,000</div></div>
+            <div class="stat-card"><div class="label">Trustee Recorded</div><div class="value">₹ 12,62,500</div></div>
+            <div class="stat-card" style="border-top:3px solid var(--danger)"><div class="label">Discrepancy</div><div class="value text-red">-₹ 12,500</div></div>
+            <div class="stat-card"><div class="label">P&amp;L Declared</div><div class="value">₹ 50,000</div></div>
+          </div>
+
+          <h3 style="margin-bottom:12px">Transaction Ledger Comparison</h3>
+          <div class="table-wrap mb-16">
+            <table>
+              <thead><tr><th>Date</th><th>Asset</th><th>Reported Value</th><th>Trustee Ledger Value</th><th>Difference</th><th>Verified</th></tr></thead>
+              <tbody>
+                <tr><td>01 Jan 2026</td><td>GoI Bond 2035</td><td>₹ 6,00,000</td><td>₹ 6,00,000</td><td class="text-green">₹ 0</td><td><input type="checkbox" checked></td></tr>
+                <tr><td>15 Feb 2026</td><td>GoI Bond 2032</td><td>₹ 4,00,000</td><td>₹ 4,06,250</td><td class="text-red">-₹ 6,250</td><td><input type="checkbox"></td></tr>
+                <tr><td>20 Mar 2026</td><td>T-Bills 90D</td><td>₹ 2,50,000</td><td>₹ 2,56,250</td><td class="text-red">-₹ 6,250</td><td><input type="checkbox"></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Audit Remarks -->
+          <div class="form-group">
+            <label class="form-label">Audit Remarks / Clarification Notes</label>
+            <textarea class="form-control no-icon" rows="4" id="auditRemarks" placeholder="Document your findings, discrepancy observations, or requests for clarification from the Asset Manager..."></textarea>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <button class="btn btn-primary" onclick="approveReport()">✓ Approve Report</button>
+            <button class="btn btn-danger" onclick="flagReport()">⚑ Flag Discrepancy</button>
+            <button class="btn btn-outline" onclick="clarifyReport()">? Request Clarification</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise Audit Services. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/auditor-nav.js"></script>
+<script>
+function loadReport() {
+  const sel = document.getElementById('reportSelect').value;
+  if (!sel) { showToast('Please select a report first', 'error'); return; }
+  document.getElementById('reportDetail').style.display = 'block';
+  showToast('Statement ' + sel + ' loaded.');
+}
+function approveReport() {
+  const remarks = document.getElementById('auditRemarks').value;
+  if (!remarks) { showToast('Please add audit remarks before approving', 'error'); return; }
+  showToast('Report approved. Forwarding to Trustee for review.');
+  setTimeout(() => location.href = 'dashboard.html', 1500);
+}
+function flagReport() {
+  const remarks = document.getElementById('auditRemarks').value;
+  if (!remarks) { showToast('Please add discrepancy notes before flagging', 'error'); return; }
+  showToast('Discrepancy flag raised and notified to Trustee.');
+}
+function clarifyReport() {
+  showToast('Clarification request sent to LIC Pension Fund.');
+}
+</script>
+</body>
+</html>

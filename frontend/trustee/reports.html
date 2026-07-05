@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports & Audits – RetireWise Trustee</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <h2 style="margin-bottom:4px">Fund Reporting &amp; Compliance Review</h2>
+      <p class="text-muted" style="margin-bottom:20px">Verify portfolio statements compiled by Asset Managers, read audit status reviews, and action compliance flags.</p>
+
+      <!-- Fund Manager Statements -->
+      <div class="card mb-16">
+        <h3 style="margin-bottom:16px">Fund Manager Portfolio Statements</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Report ID</th><th>Asset Manager</th><th>Statement Name</th><th>Reporting Period</th><th>Reported Net Assets</th><th>Profit &amp; Loss</th><th>3rd-Party Auditor</th><th>Audit Status</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>REP001</b></td><td>SBI Pension Funds</td><td>Q1 2026 Equity Performance Report</td><td>Jan 2026 – Mar 2026</td><td>₹ 16,50,000</td><td class="text-green">₹ 1,50,000</td><td>PwC India</td>
+                <td><span class="badge badge-green">Audited</span></td>
+                <td><a href="#" class="text-green text-sm" style="font-weight:600" onclick="showToast('Loading PDF...')">View PDF</a></td>
+              </tr>
+              <tr>
+                <td><b>REP002</b></td><td>LIC Pension Fund</td><td>Q1 2026 Government Bonds Mandate</td><td>Jan 2026 – Mar 2026</td><td>₹ 12,50,000</td><td class="text-green">₹ 50,000</td><td>Deloitte</td>
+                <td><span class="badge badge-red">Flagged</span></td>
+                <td><a href="#" class="text-green text-sm" style="font-weight:600" onclick="showToast('Loading PDF...')">View PDF</a></td>
+              </tr>
+              <tr>
+                <td><b>REP003</b></td><td>UTI Retirement Solutions</td><td>Q1 2026 Corporate Debt Summary</td><td>Jan 2026 – Mar 2026</td><td>₹ 8,60,000</td><td class="text-green">₹ 60,000</td><td>EY India</td>
+                <td><span class="badge badge-green">Audited</span></td>
+                <td><a href="#" class="text-green text-sm" style="font-weight:600" onclick="showToast('Loading PDF...')">View PDF</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Compliance Flags -->
+      <div class="card mb-16">
+        <h3 style="margin-bottom:4px;color:var(--danger)">Third-Party Auditor Compliance Flags</h3>
+        <p class="text-muted text-sm" style="margin-bottom:16px">The following compliance flags were raised during standard auditor reconciliations against Trustee ledger databases.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Flag ID</th><th>Fund Manager</th><th>Discrepancy Detail</th><th>Severity</th><th>Date Raised</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>FLG001</b></td><td>LIC Pension Fund</td>
+                <td style="max-width:300px">Valuation discrepancy of ₹12,500 detected between trustee records and declared asset inventory.</td>
+                <td><span class="badge badge-orange">Medium</span></td>
+                <td>12 Apr 2026</td>
+                <td><span class="badge badge-red">OPEN</span></td>
+                <td><button class="btn btn-outline btn-sm" onclick="showToast('Escalated to audit team')">Escalate</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Investment Policy -->
+      <div class="card">
+        <div class="flex-between mb-16"><h3>Investment Policy Configuration</h3><button class="btn btn-primary btn-sm" onclick="showToast('Policy saved!')">Save Policy</button></div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">Max Equity Allocation (%)</label><input type="number" class="form-control no-icon" value="50"></div>
+          <div class="form-group"><label class="form-label">Max Debt Allocation (%)</label><input type="number" class="form-control no-icon" value="30"></div>
+          <div class="form-group"><label class="form-label">Max Single Manager Limit (₹)</label><input type="number" class="form-control no-icon" value="20000000"></div>
+          <div class="form-group"><label class="form-label">Minimum Cash Reserve (%)</label><input type="number" class="form-control no-icon" value="10"></div>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise Trust Services. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/trustee-nav.js"></script>
+</body>
+</html>

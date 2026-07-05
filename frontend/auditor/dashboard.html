@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auditor Dashboard – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <h2 style="margin-bottom:4px">Deloitte Compliance Console</h2>
+      <p class="text-muted" style="margin-bottom:20px">Verify asset management portfolio declarations, clear matching reconciliations, and review discrepancy logs.</p>
+
+      <div class="stats-grid stats-grid-4 mb-24">
+        <div class="stat-card"><div class="label">Total Audited Reports</div><div class="value">0</div></div>
+        <div class="stat-card" style="border-top:3px solid var(--warning)"><div class="label">Pending Statements</div><div class="value" style="color:var(--warning)">1</div></div>
+        <div class="stat-card" style="border-top:3px solid var(--danger)"><div class="label">Active Auditor Flags</div><div class="value" style="color:var(--danger)">1</div></div>
+        <div class="stat-card"><div class="label">Capital Reconciled</div><div class="value">₹ 0</div></div>
+      </div>
+
+      <!-- Pending Reconciliations -->
+      <div class="card mb-16">
+        <h3 style="margin-bottom:16px">Pending Portfolio Reconciliations</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Report ID</th><th>Fund Manager</th><th>Statement Title</th><th>Inspected Net Assets</th><th>P&amp;L Declared</th><th>Auditor Assigned</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>REP002</b></td><td>LIC Pension Fund</td><td>Q1 2026 Government Bonds Mandate</td>
+                <td>₹ 12,50,000</td><td>₹ 50,000</td>
+                <td>Deloitte</td>
+                <td><span class="badge badge-red" style="margin-right:8px">Flagged</span><a href="review.html" class="btn btn-primary btn-sm">Review</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Discrepancy Log -->
+      <div class="card">
+        <h3 style="margin-bottom:4px;color:var(--danger)">Raised Discrepancy Warnings Log</h3>
+        <div class="table-wrap mt-16">
+          <table>
+            <thead><tr><th>Flag ID</th><th>Fund Manager</th><th>Discrepancy Detail</th><th>Severity</th><th>Date Raised</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>FLG001</b></td><td>LIC Pension Fund</td>
+                <td>Valuation discrepancy of ₹12,500 detected between trustee records and declared asset inventory.</td>
+                <td><span class="badge badge-orange">Medium</span></td>
+                <td>12 Apr 2026</td>
+                <td><span class="badge badge-red">OPEN</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise Audit Services. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/auditor-nav.js"></script>
+</body>
+</html>

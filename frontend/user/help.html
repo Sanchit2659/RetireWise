@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help & Support – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q { display:flex; justify-content:space-between; align-items:center; padding: 14px 0; cursor:pointer; font-weight:500; }
+.faq-q:hover { color: var(--green-main); }
+.faq-a { padding: 0 0 14px; color: var(--text-secondary); line-height: 1.7; display:none; font-size:13px; }
+.faq-a.open { display: block; }
+.faq-arrow { transition: transform .2s; flex-shrink:0; }
+.faq-arrow.open { transform: rotate(180deg); }
+.contact-item { display:flex; align-items:flex-start; gap:12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.contact-icon { width:38px; height:38px; border-radius:10px; background:var(--green-light); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px" class="help-grid">
+        <!-- FAQ -->
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+            <div style="background:var(--green-light);width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div><h2 style="margin-bottom:2px">Frequently Asked Questions</h2><p class="text-muted text-sm">Find quick answers to common questions about your account and investments.</p></div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+          <div id="faqList"></div>
+          <div class="mt-16 text-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:4px"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Still need help? <a href="#" class="text-green" style="font-weight:600">Contact our support team.</a></div>
+        </div>
+
+        <!-- Contact -->
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+            <div style="background:var(--green-light);width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.61 5.61l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div><h2 style="margin-bottom:2px">Contact Us</h2><p class="text-muted text-sm">We're here to help you with any questions or concerns.</p></div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8l10 7 10-7"/></svg></div>
+            <div><b>Email</b><div><a href="mailto:support@retirewise.in" class="text-green">support@retirewise.in</a></div><div class="text-muted text-sm">We aim to reply within 24 hours.</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12"/></svg></div>
+            <div><b>Phone</b><div><a href="tel:+918012345678" class="text-green">+91 80 1234 5678</a></div><div class="text-muted text-sm">Mon – Fri, 9:00 AM – 6:00 PM IST</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div><b>Live Chat</b><div class="text-muted text-sm">Available on weekdays</div><div class="text-muted text-sm">9:00 AM – 6:00 PM IST</div></div>
+          </div>
+          <div class="contact-item" style="border-bottom:none">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><b>Registered Office</b><div class="text-muted text-sm">RetireWise Financial Services Pvt. Ltd.<br>1st Floor, Prestige Tech Park,<br>Marathahalli Outer Ring Road,<br>Bengaluru – 560103, Karnataka, India</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/user-nav.js"></script>
+<script>
+const faqs = [
+  {q:'How is my monthly SIP contribution calculated?', a:'Your monthly SIP is calculated using the formula: Monthly Investment = (C × r) / ((1+r)^n − 1), where C is desired corpus, r is monthly rate, and n is total months to retirement.'},
+  {q:'Are my investments secure?', a:'Yes. Your investments are managed by SEBI-registered Asset Managers under the governance of licensed Trustees. All funds are held in a regulated Trust structure.'},
+  {q:'Can I withdraw my money before retirement?', a:'Early withdrawals are allowed under specific conditions (medical emergency, education, etc.). Early withdrawals return Current Portfolio Value + Returns Earned − Applicable Penalty. Trustee approval is required.'},
+  {q:'How can I update my KYC details?', a:'Go to KYC Verification in the sidebar. You can upload new documents and raise a re-verification request. Changes take 1-2 business days to reflect.'},
+  {q:'How do I nominate someone?', a:'Navigate to Bank Details and complete Step 3 (Nominee Details). You can add a nominee with relationship, date of birth, and allocation percentage.'},
+  {q:'How is the estimated retirement corpus calculated?', a:'The calculator uses compound interest on your current savings plus the future value of SIP contributions, discounted for inflation to show real-value projections.'},
+  {q:'When will I receive my withdrawal amount?', a:'After Trustee approval (typically 2-3 business days), the amount is transferred to your verified bank account within 5-7 business days.'},
+  {q:'Where can I view my transaction history?', a:'Go to the Transactions section in the sidebar. You can filter by type, status, and date range, and download your statement.'},
+];
+document.getElementById('faqList').innerHTML = faqs.map((f,i) => `
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(${i})">
+      <span>${f.q}</span>
+      <svg class="faq-arrow" id="arr${i}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="faq-a" id="faq${i}">${f.a}</div>
+  </div>`).join('');
+function toggleFaq(i) {
+  const el = document.getElementById('faq'+i);
+  const arr = document.getElementById('arr'+i);
+  el.classList.toggle('open');
+  arr.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

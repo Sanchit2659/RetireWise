@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transactions – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+        <div style="background:var(--green-light);width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div>
+          <h2 style="margin-bottom:2px">Transactions Ledger</h2>
+          <p class="text-muted text-sm">View and track all your transactions including orders, deposits, investments and withdrawals.</p>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <!-- Filters -->
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+          <div class="input-wrap" style="flex:1;min-width:180px">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="form-control" placeholder="Search transactions..." id="txnSearch" oninput="filterTxns()">
+          </div>
+          <select class="form-control" style="width:160px;padding-left:12px" id="txnType" onchange="filterTxns()">
+            <option value="">All Types</option><option value="Investment">Investment</option><option value="Withdrawal">Withdrawal</option><option value="SIP">SIP</option>
+          </select>
+          <select class="form-control" style="width:160px;padding-left:12px" id="txnStatus" onchange="filterTxns()">
+            <option value="">All Status</option><option value="Success">Success</option><option value="Pending">Pending</option><option value="Failed">Failed</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table id="txnTable">
+            <thead><tr><th>Txn ID</th><th>Date</th><th>Type</th><th>Fund / Details</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="txnBody"></tbody>
+          </table>
+        </div>
+        <div id="txnEmpty" class="empty-state" style="display:none">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-page);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+          </div>
+          <h3>No transactions found</h3><p>Try adjusting your filters.</p>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/user-nav.js"></script>
+<script>
+const txns = [
+  {id:'TXN2026070401',date:'04 Jul 2026',type:'SIP',detail:'HDFC Top 100 Fund',amt:2500,status:'Success'},
+  {id:'TXN2026070301',date:'03 Jul 2026',type:'SIP',detail:'SBI Bluechip Fund',amt:2000,status:'Success'},
+  {id:'TXN2026070302',date:'03 Jul 2026',type:'SIP',detail:'Mirae Hybrid Fund',amt:2000,status:'Success'},
+  {id:'TXN2026070303',date:'03 Jul 2026',type:'SIP',detail:'ICICI Debt Fund',amt:1500,status:'Success'},
+  {id:'TXN2026060501',date:'05 Jun 2026',type:'Investment',detail:'Lump Sum – HDFC Top 100',amt:10000,status:'Success'},
+  {id:'TXN2026060201',date:'02 Jun 2026',type:'Withdrawal',detail:'Withdrawal Request WTH101',amt:5000,status:'Pending'},
+  {id:'TXN2026050801',date:'08 May 2026',type:'SIP',detail:'HDFC Top 100 Fund',amt:2500,status:'Success'},
+  {id:'TXN2026050802',date:'08 May 2026',type:'SIP',detail:'SBI Bluechip Fund',amt:2000,status:'Success'},
+  {id:'TXN2026050803',date:'08 May 2026',type:'SIP',detail:'Mirae Hybrid Fund',amt:2000,status:'Failed'},
+];
+function renderTxns(list) {
+  const tbody = document.getElementById('txnBody');
+  const empty = document.getElementById('txnEmpty');
+  const table = document.getElementById('txnTable');
+  if (!list.length) { tbody.innerHTML=''; table.style.display='none'; empty.style.display='block'; return; }
+  table.style.display=''; empty.style.display='none';
+  tbody.innerHTML = list.map(t => {
+    const sc = t.status==='Success'?'badge-green':t.status==='Pending'?'badge-orange':'badge-red';
+    const amtColor = t.type==='Withdrawal'?'color:var(--danger)':'color:var(--text-primary)';
+    const sign = t.type==='Withdrawal'?'- ':'+ ';
+    return `<tr><td class="text-sm text-muted">${t.id}</td><td>${t.date}</td><td>${t.type}</td><td>${t.detail}</td><td style="${amtColor};font-weight:600">${sign}₹ ${t.amt.toLocaleString('en-IN')}</td><td><span class="badge ${sc}">${t.status}</span></td></tr>`;
+  }).join('');
+}
+function filterTxns() {
+  const q = document.getElementById('txnSearch').value.toLowerCase();
+  const type = document.getElementById('txnType').value;
+  const status = document.getElementById('txnStatus').value;
+  renderTxns(txns.filter(t =>
+    (!q || t.id.toLowerCase().includes(q) || t.detail.toLowerCase().includes(q)) &&
+    (!type || t.type === type) &&
+    (!status || t.status === status)
+  ));
+}
+renderTxns(txns);
+</script>
+</body>
+</html>

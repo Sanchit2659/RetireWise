@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration – RetireWise Trustee</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <h2 style="margin-bottom:4px">Withdrawal Claims Administration</h2>
+      <p class="text-muted" style="margin-bottom:20px">Verify user withdrawal requests, inspect attached medical or academic proof, and approve payouts.</p>
+
+      <!-- Pending Claims -->
+      <div class="card mb-16">
+        <h3 style="margin-bottom:16px;color:var(--warning)">Pending Claims Queue</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Claim ID</th><th>User Profile</th><th>Requested Amount</th><th>IFSC &amp; Account Details</th><th>Withdrawal Reason</th><th>Date Requested</th><th>Proof Docs</th><th>Actions</th></tr></thead>
+            <tbody id="pendingBody">
+              <tr>
+                <td><b>WTH101</b></td>
+                <td><b>Ramesh Kumar</b><div class="text-muted text-sm">Mob: 98765 43211<br>Email: ramesh@gmail.com</div></td>
+                <td>₹ 8,000</td>
+                <td>Verified Bank Account (…8392)<br>IFSC: HDFC0000123</td>
+                <td>Illness (Medical Emergency)</td>
+                <td>12 Jun 2026</td>
+                <td><a href="#" class="text-green text-sm" style="font-weight:600" onclick="showToast('Loading document...')">Inspect PDF</a></td>
+                <td>
+                  <div style="display:flex;gap:6px">
+                    <button class="btn btn-primary btn-sm" onclick="approveCliam('WTH101',this)">Approve</button>
+                    <button class="btn btn-danger btn-sm" onclick="rejectClaim('WTH101',this)">Reject</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Processed Claims -->
+      <div class="card">
+        <div class="flex-between mb-16"><h3>Processed Claims Registry</h3><input type="text" class="form-control no-icon" placeholder="Search by name, ID or status..." style="width:280px"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Claim ID</th><th>Investor Name</th><th>Payout Amount</th><th>Destination Bank</th><th>Withdrawal Reason</th><th>Date Processed</th><th>Resolution Status</th><th>Notes</th></tr></thead>
+            <tbody id="processedBody">
+              <tr>
+                <td><b>WTH201</b></td><td>Sita Sharma</td><td>₹ 5,000</td><td>Verified Bank Account (…1042)</td><td>Higher Education for Children</td><td>20 May 2026</td>
+                <td><span class="badge badge-green">Approved</span></td><td class="text-muted text-sm">Processed securely</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise Trust Services. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/trustee-nav.js"></script>
+<script>
+function approveCliam(id, btn) {
+  const row = btn.closest('tr');
+  row.remove();
+  const tbody = document.getElementById('processedBody');
+  const newRow = tbody.insertRow(0);
+  newRow.innerHTML = `<td><b>${id}</b></td><td>Ramesh Kumar</td><td>₹ 8,000</td><td>Verified Bank Account (…8392)</td><td>Illness (Medical Emergency)</td><td>${new Date().toLocaleDateString('en-IN')}</td><td><span class="badge badge-green">Approved</span></td><td class="text-muted text-sm">Approved by Trustee</td>`;
+  showToast('Claim ' + id + ' approved. Bank transfer initiated.');
+}
+function rejectClaim(id, btn) {
+  const reason = prompt('Enter rejection reason:');
+  if (!reason) return;
+  const row = btn.closest('tr');
+  row.remove();
+  const tbody = document.getElementById('processedBody');
+  const newRow = tbody.insertRow(0);
+  newRow.innerHTML = `<td><b>${id}</b></td><td>Ramesh Kumar</td><td>₹ 8,000</td><td>–</td><td>Illness (Medical Emergency)</td><td>${new Date().toLocaleDateString('en-IN')}</td><td><span class="badge badge-red">Rejected</span></td><td class="text-muted text-sm">${reason}</td>`;
+  showToast('Claim ' + id + ' rejected.');
+}
+</script>
+</body>
+</html>

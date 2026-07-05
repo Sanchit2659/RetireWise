@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trustee Dashboard – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+
+      <!-- Alert Banner -->
+      <div class="alert alert-red mb-16">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div><b>Outstanding Auditor Compliance Flag Detected</b><br>
+        1 Open Auditor Compliance Flag(s) Detected: LIC Pension Fund: "Valuation discrepancy of ₹12,500 detected between trustee records and declared asset inventory."<br>
+        <a href="reports.html" style="font-weight:700;color:var(--danger)">View Audit Flag Registry</a></div>
+      </div>
+
+      <h2 style="margin-bottom:16px">Trustee Dashboard</h2>
+
+      <!-- Stats -->
+      <div class="stats-grid stats-grid-4 mb-24">
+        <div class="stat-card"><div class="label">Total Active Users</div><div class="value">8</div></div>
+        <div class="stat-card"><div class="label">Platform Liquidity</div><div class="value">₹ 50,45,000</div></div>
+        <div class="stat-card"><div class="label">Unallocated Money</div><div class="value" style="color:var(--warning)">₹ 45,000</div></div>
+        <div class="stat-card"><div class="label">Pending Claims</div><div class="value" style="color:var(--danger)">1</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="td-grid">
+        <!-- Asset Class Breakup -->
+        <div class="card">
+          <h3 style="margin-bottom:16px">Asset Class Breakup</h3>
+          <div style="position:relative;width:160px;height:160px;margin:0 auto 16px">
+            <svg width="160" height="160" viewBox="0 0 36 36" style="transform:rotate(-90deg)">
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#4CAF50" stroke-width="3.5" stroke-dasharray="41 59"/>
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#2196F3" stroke-width="3.5" stroke-dasharray="33 67" stroke-dashoffset="-41"/>
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#FF9800" stroke-width="3.5" stroke-dasharray="22 78" stroke-dashoffset="-74"/>
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#9E9E9E" stroke-width="3.5" stroke-dasharray="4 96" stroke-dashoffset="-96"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+              <div style="font-size:10px;color:var(--text-secondary)">TOTAL</div>
+              <div style="font-size:14px;font-weight:800">₹85,45,000</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#4CAF50;flex-shrink:0"></span>Equity <b style="margin-left:auto">₹15,00,000</b></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#2196F3;flex-shrink:0"></span>Gov Bonds <b style="margin-left:auto">₹12,00,000</b></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#FF9800;flex-shrink:0"></span>Corp Debt <b style="margin-left:auto">₹8,00,000</b></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#9E9E9E;flex-shrink:0"></span>Cash Reserve <b style="margin-left:auto">₹50,45,000</b></div>
+          </div>
+        </div>
+
+        <!-- Recent User Operations -->
+        <div class="card">
+          <div class="flex-between mb-16"><h3>Recent User Operations</h3><a href="contributions.html" class="text-green text-sm" style="font-weight:600">Monitor Contributions</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>User</th><th>Operation</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Ramesh Kumar</td><td>SIP</td><td>₹ 8,000</td><td>03 Jul</td><td><span class="badge badge-green">Success</span></td></tr>
+                <tr><td>Sita Sharma</td><td>Withdrawal</td><td>₹ 5,000</td><td>02 Jul</td><td><span class="badge badge-green">Approved</span></td></tr>
+                <tr><td>Nilanjana C.</td><td>SIP</td><td>₹ 8,000</td><td>01 Jul</td><td><span class="badge badge-green">Success</span></td></tr>
+                <tr><td>Arjun Mehta</td><td>Withdrawal</td><td>₹ 8,000</td><td>12 Jun</td><td><span class="badge badge-orange">Pending</span></td></tr>
+                <tr><td>Priya Patel</td><td>SIP</td><td>₹ 5,000</td><td>01 Jun</td><td><span class="badge badge-green">Success</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card mt-16">
+        <h3 style="margin-bottom:16px">Quick Actions</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="administration.html" class="btn btn-primary">Review Withdrawal Claims</a>
+          <a href="contributions.html" class="btn btn-outline">Allocate Funds</a>
+          <a href="reports.html" class="btn btn-outline">View Audit Reports</a>
+          <a href="oversight.html" class="btn btn-outline">Investment Oversight</a>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise Trust Services. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/trustee-nav.js"></script>
+
+</body>
+</html>

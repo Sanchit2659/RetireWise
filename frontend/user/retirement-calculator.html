@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retirement Calculator – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <div class="card" style="max-width:800px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+          <div style="background:var(--green-light);width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+          </div>
+          <div><h2 style="margin-bottom:2px">Retirement Calculator</h2><p class="text-muted text-sm">Estimate your retirement corpus based on your savings plan.</p></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Current Age</label>
+            <div style="position:relative"><input type="number" class="form-control no-icon" id="currentAge" value="22" min="18" max="70" oninput="calcRetirement()"><span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:13px">Years</span></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Retirement Age</label>
+            <div style="position:relative"><input type="number" class="form-control no-icon" id="retireAge" value="60" min="40" max="80" oninput="calcRetirement()"><span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:13px">Years</span></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Current Savings / Invested Amount (₹)</label>
+            <input type="number" class="form-control no-icon" id="currentSavings" value="250000" oninput="calcRetirement()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Monthly Investment / SIP (₹)</label>
+            <input type="number" class="form-control no-icon" id="monthlyInvest" value="10000" oninput="calcRetirement()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Expected Annual Return (%)</label>
+            <div style="position:relative"><input type="number" class="form-control no-icon" id="annualReturn" value="10" step="0.1" oninput="calcRetirement()"><span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:13px">%</span></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Inflation Rate (%)</label>
+            <div style="position:relative"><input type="number" class="form-control no-icon" id="inflationRate" value="6" step="0.1" oninput="calcRetirement()"><span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:13px">%</span></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Investment Horizon</label>
+            <div style="position:relative"><input type="number" class="form-control no-icon" id="horizon" value="38" readonly style="background:#f9f9f9"><span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:13px">Years</span></div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div style="background:var(--bg-page);border-radius:var(--radius);padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);margin-bottom:20px">
+          <div style="text-align:center;padding:8px;border-right:1px solid var(--border)">
+            <div class="text-muted text-sm" style="margin-bottom:6px">Invested Amount <span style="font-size:11px">ℹ</span></div>
+            <div style="font-size:22px;font-weight:800" id="resInvested">₹ 48,50,000</div>
+          </div>
+          <div style="text-align:center;padding:8px;border-right:1px solid var(--border)">
+            <div class="text-muted text-sm" style="margin-bottom:6px">Est. Returns <span style="font-size:11px">ℹ</span></div>
+            <div style="font-size:22px;font-weight:800;color:var(--green-main)" id="resReturns">₹ 2,26,42,345</div>
+          </div>
+          <div style="text-align:center;padding:8px">
+            <div class="text-muted text-sm" style="margin-bottom:6px">Est. Corpus at Retirement <span style="font-size:11px">ℹ</span></div>
+            <div style="font-size:22px;font-weight:800;color:var(--green-dark)" id="resCorpus">₹ 2,74,92,345</div>
+          </div>
+        </div>
+
+        <!-- Monthly SIP Suggestion -->
+        <div class="alert alert-green mb-16">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          <span>Suggested Monthly SIP: <b id="suggestedSIP">₹ 10,000</b> to reach your retirement goal on time.</span>
+        </div>
+
+        <div class="flex-between">
+          <button class="btn btn-outline" onclick="resetCalc()">↺ Reset</button>
+          <button class="btn btn-primary" onclick="calcRetirement(); showToast('Results updated!')">Calculate →</button>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/user-nav.js"></script>
+<script>
+function calcRetirement() {
+  const cur = +document.getElementById('currentAge').value || 22;
+  const ret = +document.getElementById('retireAge').value || 60;
+  const savings = +document.getElementById('currentSavings').value || 0;
+  const monthly = +document.getElementById('monthlyInvest').value || 0;
+  const annualR = +document.getElementById('annualReturn').value || 10;
+  const inflation = +document.getElementById('inflationRate').value || 6;
+  const years = Math.max(ret - cur, 0);
+  document.getElementById('horizon').value = years;
+
+  const n = years * 12;
+  const r = annualR / (12 * 100);
+  // Future value of current savings
+  const fvSavings = savings * Math.pow(1 + r, n);
+  // Future value of monthly SIP
+  const fvSIP = r > 0 ? monthly * (Math.pow(1 + r, n) - 1) / r * (1 + r) : monthly * n;
+  const corpus = fvSavings + fvSIP;
+  const totalInvested = savings + (monthly * n);
+  const returns = corpus - totalInvested;
+
+  document.getElementById('resInvested').textContent = '₹ ' + Math.round(totalInvested).toLocaleString('en-IN');
+  document.getElementById('resReturns').textContent = '₹ ' + Math.round(returns).toLocaleString('en-IN');
+  document.getElementById('resCorpus').textContent = '₹ ' + Math.round(corpus).toLocaleString('en-IN');
+  document.getElementById('suggestedSIP').textContent = '₹ ' + Math.round(monthly).toLocaleString('en-IN');
+}
+function resetCalc() {
+  document.getElementById('currentAge').value = 22;
+  document.getElementById('retireAge').value = 60;
+  document.getElementById('currentSavings').value = 250000;
+  document.getElementById('monthlyInvest').value = 10000;
+  document.getElementById('annualReturn').value = 10;
+  document.getElementById('inflationRate').value = 6;
+  calcRetirement();
+}
+calcRetirement();
+</script>
+</body>
+</html>

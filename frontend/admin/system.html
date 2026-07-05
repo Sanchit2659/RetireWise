@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System Maintenance – RetireWise Admin</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <h2 style="margin-bottom:4px">System Maintenance</h2>
+      <p class="text-muted" style="margin-bottom:20px">Database health monitoring, backup management, and system diagnostics.</p>
+
+      <!-- System Health -->
+      <div class="stats-grid stats-grid-4 mb-24">
+        <div class="stat-card" style="border-top:3px solid var(--green-main)"><div class="label">API Server</div><div class="value text-green">Online</div><div class="sub">Uptime: 99.98%</div></div>
+        <div class="stat-card" style="border-top:3px solid var(--green-main)"><div class="label">Database</div><div class="value text-green">Healthy</div><div class="sub">PostgreSQL 15.2</div></div>
+        <div class="stat-card"><div class="label">Last Backup</div><div class="value" style="font-size:16px">04 Jul 2026</div><div class="sub">02:00 AM IST</div></div>
+        <div class="stat-card"><div class="label">Storage Used</div><div class="value">12.4 GB</div><div class="sub">of 100 GB</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="sys-grid">
+        <!-- DB Operations -->
+        <div class="card">
+          <h3 style="margin-bottom:16px">Database Operations</h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="flex-between" style="padding:12px;border:1px solid var(--border);border-radius:var(--radius)">
+              <div><b>Manual Database Backup</b><div class="text-muted text-sm">Trigger an immediate backup snapshot</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Backup initiated. ETA: 5 minutes.')">Run Backup</button>
+            </div>
+            <div class="flex-between" style="padding:12px;border:1px solid var(--border);border-radius:var(--radius)">
+              <div><b>Clear Expired Sessions</b><div class="text-muted text-sm">Remove stale authentication tokens</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('42 expired sessions cleared.')">Clear Now</button>
+            </div>
+            <div class="flex-between" style="padding:12px;border:1px solid var(--border);border-radius:var(--radius)">
+              <div><b>Audit Log Export</b><div class="text-muted text-sm">Export last 30 days of activity logs</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Log export prepared. Download ready.')">Export Logs</button>
+            </div>
+            <div class="flex-between" style="padding:12px;border:1px solid var(--border);border-radius:var(--radius)">
+              <div><b>Cache Flush</b><div class="text-muted text-sm">Clear application cache layer</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Cache flushed successfully.')">Flush Cache</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Logs -->
+        <div class="card">
+          <h3 style="margin-bottom:16px">Recent System Events</h3>
+          <div style="font-family:monospace;font-size:12px;background:#1A1A2E;color:#A5D6A7;padding:16px;border-radius:var(--radius);max-height:300px;overflow-y:auto;line-height:1.8">
+            <div>[2026-07-04 10:42:15] INFO: User auth token refreshed – nilanjana@example.com</div>
+            <div>[2026-07-04 10:30:00] INFO: Scheduled backup completed successfully</div>
+            <div>[2026-07-04 09:15:32] INFO: SIP batch job executed – 8 accounts processed</div>
+            <div>[2026-07-04 08:00:00] INFO: System health check passed</div>
+            <div>[2026-07-03 23:45:11] WARN: Slow query detected – investments table – 2.1s</div>
+            <div>[2026-07-03 22:00:00] INFO: Backup snapshot created – 12.4 GB</div>
+            <div>[2026-07-03 18:30:45] INFO: Trustee TR001 logged in from 103.x.x.x</div>
+            <div>[2026-07-03 17:20:03] INFO: Report REP001 status updated to Audited</div>
+            <div>[2026-07-03 14:11:22] INFO: Password reset executed for auditor@ey.com</div>
+            <div>[2026-07-03 12:05:18] INFO: New user registered – arjun.mehta@email.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise System Administration.</span></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/admin-nav.js"></script>
+
+</body>
+</html>

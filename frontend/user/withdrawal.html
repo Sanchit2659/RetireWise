@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Withdrawal Request – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <h2 style="margin-bottom:4px">Withdrawal Request</h2>
+      <p class="text-muted" style="margin-bottom:20px">All withdrawals require Trustee approval and are processed within 5-7 business days.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="wd-grid">
+        <!-- Raise Claim -->
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/></svg>
+            <h3>Raise Claim Form</h3>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="display:flex;justify-content:space-between">Withdrawal Amount (₹) <a href="#" class="text-sm" style="color:var(--info)">ℹ Limit Info</a></label>
+            <div class="input-wrap"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <input type="number" class="form-control" placeholder="Enter amount to withdraw" id="wdAmt"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Verified Destination Account</label>
+            <div class="input-wrap"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/></svg>
+            <select class="form-control"><option>Verified Bank Account (ending 7363)</option></select></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Reason for Withdrawal Claim</label>
+            <div class="input-wrap"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            <select class="form-control" id="wdReason"><option value="">Select reason</option><option>Retirement</option><option>Medical Emergency</option><option>Higher Education for Children</option><option>Home Purchase</option><option>Other</option></select></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload Supporting Document (if any)</label>
+            <div style="border:2px dashed var(--border);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer" onclick="document.getElementById('wdDoc').click()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2" style="display:block;margin:0 auto 6px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span id="wdDocLabel" class="text-muted text-sm">PDF/JPG – optional</span>
+              <input type="file" id="wdDoc" style="display:none" accept=".pdf,.jpg,.jpeg" onchange="document.getElementById('wdDocLabel').textContent=this.files[0]?.name">
+            </div>
+          </div>
+          <div class="alert alert-orange mb-16">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Early withdrawals: Current Portfolio Value + Returns Earned − Applicable Penalty. All withdrawals require Trustee approval.
+          </div>
+          <button class="btn btn-primary btn-full" onclick="submitWithdrawal()" style="padding:12px">Submit Claim</button>
+        </div>
+
+        <!-- Claim History -->
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <h3>Claim Status &amp; History</h3>
+          </div>
+          <div id="historyArea">
+            <div style="display:flex;flex-direction:column;gap:12px" id="claimsList">
+              <div class="empty-state" id="emptyState">
+                <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-page);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h3>No withdrawal claims raised yet.</h3>
+                <p>Start a claim using the form.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-16 text-right"><button class="btn btn-outline btn-sm">View History</button></div>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/user-nav.js"></script>
+<script>
+let claims = [];
+function submitWithdrawal() {
+  const amt = document.getElementById('wdAmt').value;
+  const reason = document.getElementById('wdReason').value;
+  if (!amt || !reason) { showToast('Please fill all required fields', 'error'); return; }
+  claims.unshift({ id: 'WTH' + (100 + claims.length), amt, reason, status: 'Pending', date: new Date().toLocaleDateString('en-IN') });
+  renderClaims();
+  showToast('Withdrawal claim submitted! Awaiting Trustee approval.');
+  document.getElementById('wdAmt').value = '';
+  document.getElementById('wdReason').value = '';
+}
+function renderClaims() {
+  const el = document.getElementById('claimsList');
+  if (!claims.length) { el.innerHTML = document.getElementById('emptyState')?.outerHTML || ''; return; }
+  el.innerHTML = claims.map(c => `
+    <div style="border:1px solid var(--border);border-radius:var(--radius);padding:12px">
+      <div class="flex-between"><b>${c.id}</b><span class="badge badge-orange">${c.status}</span></div>
+      <div class="text-muted text-sm mt-4">Amount: <b>₹ ${Number(c.amt).toLocaleString('en-IN')}</b></div>
+      <div class="text-muted text-sm">Reason: ${c.reason}</div>
+      <div class="text-muted text-sm">Date: ${c.date}</div>
+    </div>`).join('');
+}
+</script>
+
+</body>
+</html>

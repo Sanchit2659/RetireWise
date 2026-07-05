@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holdings & Positions – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <div class="flex-between mb-20">
+        <div>
+          <h2 style="margin-bottom:4px">Holdings &amp; Positions Management</h2>
+          <p class="text-muted text-sm">Add new holdings, liquidate assets, and prepare performance statements for the Trustee review.</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="document.getElementById('buyModal').style.display='flex'">Buy Asset</button>
+          <button class="btn btn-outline" onclick="document.getElementById('reportModal').style.display='flex'">Submit Report</button>
+        </div>
+      </div>
+
+      <div class="alert alert-green mb-16">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        AVAILABLE CASH RESERVES (UNINVESTED CAPITAL): <b>₹ 0</b>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:16px">Active Portfolio Holdings</h3>
+        <div class="table-wrap">
+          <table id="holdingsTable">
+            <thead><tr><th>Asset Name</th><th>Category</th><th>Quantity</th><th>Buy Price</th><th>Current Price</th><th>Investment Cost</th><th>Current Market Value</th><th>Unrealized P&amp;L</th><th>Action</th></tr></thead>
+            <tbody id="holdingsBody">
+              <tr>
+                <td><b>Reliance Industries Ltd</b><div class="text-muted text-sm">ID: SBI001</div></td>
+                <td><span class="badge badge-blue">Equity</span></td>
+                <td>200</td><td>₹ 2,400.00</td><td>₹ 2,550.00</td><td>₹ 4,80,000</td>
+                <td>₹ 5,10,000</td>
+                <td class="text-green">+₹ 30,000 (+6.25%)</td>
+                <td><button class="btn btn-danger btn-sm" onclick="sellHolding(this,'Reliance Industries Ltd')">Sell</button></td>
+              </tr>
+              <tr>
+                <td><b>Tata Consultancy Services</b><div class="text-muted text-sm">ID: SBI002</div></td>
+                <td><span class="badge badge-blue">Equity</span></td>
+                <td>120</td><td>₹ 3,200.00</td><td>₹ 3,400.00</td><td>₹ 3,84,000</td>
+                <td>₹ 4,08,000</td>
+                <td class="text-green">+₹ 24,000 (+6.25%)</td>
+                <td><button class="btn btn-danger btn-sm" onclick="sellHolding(this,'TCS')">Sell</button></td>
+              </tr>
+              <tr>
+                <td><b>HDFC Bank Ltd</b><div class="text-muted text-sm">ID: SBI003</div></td>
+                <td><span class="badge badge-blue">Equity</span></td>
+                <td>300</td><td>₹ 1,500.00</td><td>₹ 1,580.00</td><td>₹ 4,50,000</td>
+                <td>₹ 4,74,000</td>
+                <td class="text-green">+₹ 24,000 (+5.33%)</td>
+                <td><button class="btn btn-danger btn-sm" onclick="sellHolding(this,'HDFC Bank')">Sell</button></td>
+              </tr>
+              <tr>
+                <td><b>GoI Sovereign Bond 2035</b><div class="text-muted text-sm">ID: SBI004</div></td>
+                <td><span class="badge badge-gray">Government Bonds</span></td>
+                <td>2,000</td><td>₹ 100.00</td><td>₹ 102.00</td><td>₹ 2,00,000</td>
+                <td>₹ 2,04,000</td>
+                <td class="text-green">+₹ 4,000 (+2.0%)</td>
+                <td><button class="btn btn-danger btn-sm" onclick="sellHolding(this,'GoI Bond')">Sell</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise Wealth Services. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+
+<!-- Buy Asset Modal -->
+<div id="buyModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;align-items:center;justify-content:center">
+  <div class="card" style="width:480px;max-width:94vw">
+    <div class="flex-between mb-16"><h3>Buy New Asset</h3><button onclick="document.getElementById('buyModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer">×</button></div>
+    <div class="form-group"><label class="form-label">Asset Name</label><input type="text" class="form-control no-icon" placeholder="e.g. Infosys Ltd" id="assetName"></div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Category</label><select class="form-control no-icon" id="assetCat"><option>Equity</option><option>Stocks</option><option>Mutual Funds</option><option>Government Bonds</option><option>Corporate Debt</option></select></div>
+      <div class="form-group"><label class="form-label">Quantity</label><input type="number" class="form-control no-icon" placeholder="Qty" id="assetQty"></div>
+      <div class="form-group"><label class="form-label">Buy Price (₹)</label><input type="number" class="form-control no-icon" placeholder="Per unit" id="assetPrice"></div>
+    </div>
+    <div class="flex-between mt-8"><button class="btn btn-outline" onclick="document.getElementById('buyModal').style.display='none'">Cancel</button><button class="btn btn-primary" onclick="buyAsset()">Confirm Purchase</button></div>
+  </div>
+</div>
+
+<!-- Submit Report Modal -->
+<div id="reportModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;align-items:center;justify-content:center">
+  <div class="card" style="width:480px;max-width:94vw">
+    <div class="flex-between mb-16"><h3>Submit Investment Report</h3><button onclick="document.getElementById('reportModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer">×</button></div>
+    <div class="form-group"><label class="form-label">Report Title</label><input type="text" class="form-control no-icon" placeholder="e.g. Q2 2026 Equity Performance Report"></div>
+    <div class="form-group"><label class="form-label">Reporting Period</label><input type="text" class="form-control no-icon" placeholder="e.g. Apr 2026 – Jun 2026"></div>
+    <div class="form-group"><label class="form-label">Reported Net Assets (₹)</label><input type="number" class="form-control no-icon"></div>
+    <div class="form-group"><label class="form-label">Profit / Loss (₹)</label><input type="number" class="form-control no-icon"></div>
+    <div class="form-group"><label class="form-label">Upload Report PDF</label><input type="file" class="form-control no-icon" accept=".pdf"></div>
+    <div class="flex-between mt-8"><button class="btn btn-outline" onclick="document.getElementById('reportModal').style.display='none'">Cancel</button><button class="btn btn-primary" onclick="submitReport()">Submit Report</button></div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/am-nav.js"></script>
+<script>
+function sellHolding(btn, name) {
+  if (confirm('Sell all units of ' + name + '?')) {
+    btn.closest('tr').remove();
+    showToast(name + ' position closed.');
+  }
+}
+function buyAsset() {
+  const name = document.getElementById('assetName').value;
+  const cat = document.getElementById('assetCat').value;
+  const qty = document.getElementById('assetQty').value;
+  const price = document.getElementById('assetPrice').value;
+  if (!name || !qty || !price) { showToast('Fill all fields', 'error'); return; }
+  const cost = (qty * price).toLocaleString('en-IN');
+  const tbody = document.getElementById('holdingsBody');
+  const row = tbody.insertRow(0);
+  row.innerHTML = `<td><b>${name}</b></td><td><span class="badge badge-blue">${cat}</span></td><td>${qty}</td><td>₹ ${Number(price).toLocaleString('en-IN')}</td><td>₹ ${Number(price).toLocaleString('en-IN')}</td><td>₹ ${cost}</td><td>₹ ${cost}</td><td class="text-muted">0.00%</td><td><button class="btn btn-danger btn-sm" onclick="sellHolding(this,'${name}')">Sell</button></td>`;
+  document.getElementById('buyModal').style.display = 'none';
+  showToast(name + ' purchased successfully!');
+}
+function submitReport() {
+  document.getElementById('reportModal').style.display = 'none';
+  showToast('Report submitted. Status: Under Audit.');
+}
+</script>
+</body>
+</html>

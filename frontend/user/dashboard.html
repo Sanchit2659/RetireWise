@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+.donut-wrap { position:relative; width:160px; height:160px; margin: 0 auto 16px; }
+.donut-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
+.donut-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.donut-center .label { font-size:10px; text-transform:uppercase; letter-spacing:.5px; color:var(--text-secondary); }
+.donut-center .value { font-size:16px; font-weight:800; color:var(--text-primary); }
+.donut-center .pct   { font-size:12px; color:var(--text-secondary); }
+.legend-item { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.legend-dot  { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.progress-bar { height:6px; border-radius:3px; background:var(--border); overflow:hidden; margin-top:6px; }
+.progress-fill { height:100%; border-radius:3px; }
+.goal-card { border:1px solid var(--border); border-radius:var(--radius); padding:16px; flex:1; min-width:220px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <h2 style="margin-bottom:4px">Dashboard</h2>
+      <p class="text-muted" style="margin-bottom:20px">Welcome back, Nilanjana</p>
+
+      <!-- Portfolio Summary -->
+      <div class="card mb-24">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div style="background:var(--green-light);width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="text-muted text-sm" style="text-transform:uppercase;letter-spacing:.5px;">Total Portfolio</div>
+            <div style="font-size:32px;font-weight:800">₹ 2,00,000.00</div>
+            <div class="text-muted text-sm">All accounts combined</div>
+          </div>
+        </div>
+        <hr style="margin:16px 0;border:none;border-top:1px solid var(--border)">
+        <div class="stats-grid stats-grid-3">
+          <div><div class="text-muted text-sm">Invested Amount</div><div class="text-bold" style="font-size:16px">₹ 1,80,000</div></div>
+          <div><div class="text-muted text-sm">Total Returns</div><div class="text-bold text-green" style="font-size:16px">₹ 20,000 (11.11%)</div></div>
+          <div><div class="text-muted text-sm">XIRR</div><div class="text-bold" style="font-size:16px">12.50%</div></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;" class="dashboard-main-grid">
+        <!-- Core Savings Donut -->
+        <div class="card">
+          <h3 style="margin-bottom:16px">Core Savings Profile</h3>
+          <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center;">
+            <div>
+              <div class="donut-wrap">
+                <svg viewBox="0 0 36 36">
+                  <!-- EPF 45% orange -->
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#FF9800" stroke-width="3.5" stroke-dasharray="45 55" stroke-dashoffset="0"/>
+                  <!-- PPF 30% blue -->
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#2196F3" stroke-width="3.5" stroke-dasharray="30 70" stroke-dashoffset="-45"/>
+                  <!-- Other 25% green -->
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#4CAF50" stroke-width="3.5" stroke-dasharray="25 75" stroke-dashoffset="-75"/>
+                </svg>
+                <div class="donut-center">
+                  <div class="label">TOTAL ASSETS</div>
+                  <div class="value">₹2,00,000</div>
+                  <div class="pct">100%</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="legend-item"><div class="legend-dot" style="background:#FF9800"></div><div><b>EPF</b><div class="text-muted text-sm">₹ 90,000.00 &nbsp;45.0%</div></div></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#2196F3"></div><div><b>PPF</b><div class="text-muted text-sm">₹ 60,000.00 &nbsp;30.0%</div></div></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#4CAF50"></div><div><b>Other</b><div class="text-muted text-sm">₹ 50,000.00 &nbsp;25.0%</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Investments -->
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+            <div style="background:#EDE7F6;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#673AB7" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div><div style="font-size:13px;color:var(--text-secondary)">Active Investments</div><div style="font-size:28px;font-weight:800">4</div><div class="text-muted text-sm">Across all funds</div></div>
+          </div>
+          <table>
+            <tr><td>Equity Funds</td><td class="text-right">2</td></tr>
+            <tr><td>Debt Funds</td><td class="text-right">1</td></tr>
+            <tr><td>Hybrid Funds</td><td class="text-right">1</td></tr>
+            <tr><td class="text-muted">Other Funds</td><td class="text-right text-muted">0</td></tr>
+          </table>
+          <div class="mt-16"><a href="investment-goals.html" class="text-green" style="font-weight:600">Manage Funds ›</a></div>
+        </div>
+      </div>
+
+      <!-- Goal Trackers -->
+      <div class="card mb-24">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <h3>Goal Trackers</h3>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <div class="goal-card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+              <div style="background:var(--green-light);width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center">🏠</div>
+              <div><b>Retirement Corpus</b><div class="text-muted text-sm">Target: ₹ 1,00,00,000</div></div>
+              <div style="margin-left:auto;text-align:right"><b>₹ 12,50,000</b><div class="text-muted text-sm">12.5%</div></div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:12.5%;background:var(--green-main)"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px" class="text-muted text-sm"><span>12.5% completed</span><span>30 years left</span></div>
+          </div>
+          <div class="goal-card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+              <div style="background:#EDE7F6;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center">✈️</div>
+              <div><b>Dream Vacation</b><div class="text-muted text-sm">Target: ₹ 5,00,000</div></div>
+              <div style="margin-left:auto;text-align:right"><b>₹ 1,20,000</b><div class="text-muted text-sm">24.0%</div></div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:24%;background:#673AB7"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px" class="text-muted text-sm"><span>24.0% completed</span><span>2 years left</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Your Investments + Upcoming SIP -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-wrap:wrap;" class="dashboard-main-grid">
+        <div class="card">
+          <h3 style="margin-bottom:16px">Your Investments</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fund</th><th>Category</th><th>Value</th><th>Returns</th></tr></thead>
+              <tbody>
+                <tr><td><b>HDFC Top 100</b></td><td><span class="badge badge-blue">Equity</span></td><td>₹ 60,000</td><td class="text-green">+8.5%</td></tr>
+                <tr><td><b>SBI Bluechip</b></td><td><span class="badge badge-blue">Equity</span></td><td>₹ 50,000</td><td class="text-green">+6.2%</td></tr>
+                <tr><td><b>ICICI Debt</b></td><td><span class="badge badge-gray">Debt</span></td><td>₹ 45,000</td><td class="text-green">+4.1%</td></tr>
+                <tr><td><b>Mirae Hybrid</b></td><td><span class="badge badge-orange">Hybrid</span></td><td>₹ 45,000</td><td class="text-green">+7.3%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-16 text-right"><a href="investment-goals.html" class="btn btn-primary btn-sm">Invest Now</a></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:16px">Upcoming SIP</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fund</th><th>Amount</th><th>Date</th></tr></thead>
+              <tbody>
+                <tr><td><b>HDFC Top 100</b></td><td>₹ 2,500</td><td>15 Jul 2026</td></tr>
+                <tr><td><b>SBI Bluechip</b></td><td>₹ 2,000</td><td>15 Jul 2026</td></tr>
+                <tr><td><b>ICICI Debt</b></td><td>₹ 1,500</td><td>20 Jul 2026</td></tr>
+                <tr><td><b>Mirae Hybrid</b></td><td>₹ 2,000</td><td>20 Jul 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-16 text-right"><a href="investment-goals.html" class="btn btn-outline btn-sm">View SIP Plans</a></div>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/user-nav.js"></script>
+
+</body>
+</html>

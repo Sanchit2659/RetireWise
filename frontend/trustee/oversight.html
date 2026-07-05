@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investment Oversight – RetireWise Trustee</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+.prog-bar { height:10px; border-radius:5px; background:var(--border); overflow:hidden; margin-top:6px; }
+.prog-fill { height:100%; border-radius:5px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <h2 style="margin-bottom:4px">Investment &amp; Mandate Oversight</h2>
+      <p class="text-muted" style="margin-bottom:20px">View total platform investments, monitor asset value trends, and track specific asset manager portfolio performance.</p>
+
+      <!-- Top KPIs -->
+      <div class="stats-grid stats-grid-3 mb-24">
+        <div class="stat-card"><div class="label">Total Investment Done</div><div class="value">₹ 1,25,000</div><div class="sub">Total user contributions deposited on the platform.</div></div>
+        <div class="stat-card" style="border-top:3px solid var(--green-main)"><div class="label">Current Portfolio Asset Value</div><div class="value">₹ 88,05,700</div><div class="sub">Calculated total value of active assets + cash reserve (+8% est. yield).</div></div>
+        <div class="stat-card" style="border-top:3px solid var(--warning)"><div class="label">Aggregate Mandate Limits</div><div class="value" style="color:var(--warning)">₹ 35,00,000</div><div class="sub">Total funds approved and assigned to Asset Managers.</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px" class="ov-grid">
+        <!-- Allocation vs Asset Value chart (bar-style) -->
+        <div class="card">
+          <h3 style="margin-bottom:16px">Allocation Mandate vs Current Asset Value</h3>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div>
+              <div class="flex-between text-sm" style="margin-bottom:4px"><span><b>SBI Pension Funds</b> – Equity</span><span>₹ 15,92,000 / ₹ 15,00,000</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:85%;background:#4CAF50"></div></div>
+              <div class="text-muted text-sm">Mandate: ₹ 15,00,000 &nbsp;|&nbsp; Current: ₹ 15,92,000 &nbsp;|&nbsp; <span class="text-green">+6.13%</span></div>
+            </div>
+            <div>
+              <div class="flex-between text-sm" style="margin-bottom:4px"><span><b>LIC Pension Fund</b> – Gov Bonds</span><span>₹ 12,04,000 / ₹ 12,00,000</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:72%;background:#2196F3"></div></div>
+              <div class="text-muted text-sm">Mandate: ₹ 12,00,000 &nbsp;|&nbsp; Current: ₹ 12,04,000 &nbsp;|&nbsp; <span class="text-green">+0.33%</span></div>
+            </div>
+            <div>
+              <div class="flex-between text-sm" style="margin-bottom:4px"><span><b>UTI Retirement</b> – Corp Debt</span><span>₹ 8,60,000 / ₹ 8,00,000</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:58%;background:#FF9800"></div></div>
+              <div class="text-muted text-sm">Mandate: ₹ 8,00,000 &nbsp;|&nbsp; Current: ₹ 8,60,000 &nbsp;|&nbsp; <span class="text-green">+7.5%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asset Allocation Status -->
+        <div class="card">
+          <h3 style="margin-bottom:16px">Asset Allocation Status</h3>
+          <div style="margin-bottom:16px">
+            <div class="flex-between text-sm mb-4"><span>Allocated Assets</span><b>41%</b></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:41%;background:var(--green-main)"></div></div>
+          </div>
+          <div>
+            <div class="flex-between text-sm mb-4"><span>Unallocated Liquidity</span><b>59%</b></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:59%;background:#2196F3"></div></div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+          <div class="flex-between text-sm"><span class="text-muted">Allocated</span><b>₹ 35,00,000</b></div>
+          <div class="flex-between text-sm mt-4"><span class="text-muted">Unallocated</span><b>₹ 50,45,000</b></div>
+          <div class="flex-between text-sm mt-4"><span class="text-muted">Total</span><b>₹ 85,45,000</b></div>
+          <div class="mt-16"><a href="contributions.html" class="btn btn-primary btn-sm">Allocate Funds →</a></div>
+        </div>
+      </div>
+
+      <!-- Asset Manager Performance Table -->
+      <div class="card">
+        <h3 style="margin-bottom:16px">Asset Manager Performance</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Asset Manager</th><th>Mandate</th><th>Allocated</th><th>Current Value</th><th>P&amp;L</th><th>Return %</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>SBI Pension Funds</b></td><td>Equity</td><td>₹ 15,00,000</td><td>₹ 15,92,000</td><td class="text-green">+₹ 92,000</td><td class="text-green">+6.13%</td><td><span class="badge badge-green">Active</span></td></tr>
+              <tr><td><b>LIC Pension Fund</b></td><td>Gov Bonds</td><td>₹ 12,00,000</td><td>₹ 12,04,000</td><td class="text-green">+₹ 4,000</td><td class="text-green">+0.33%</td><td><span class="badge badge-red">Flagged</span></td></tr>
+              <tr><td><b>UTI Retirement</b></td><td>Corp Debt</td><td>₹ 8,00,000</td><td>₹ 8,60,000</td><td class="text-green">+₹ 60,000</td><td class="text-green">+7.5%</td><td><span class="badge badge-green">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise Trust Services. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/trustee-nav.js"></script>
+
+</body>
+</html>

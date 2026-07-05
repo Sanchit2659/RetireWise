@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asset Manager Dashboard – RetireWise</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="app-sidebar"></div>
+  <div class="main-content">
+    <div id="app-header"></div>
+    <div class="page-body">
+      <h2 style="margin-bottom:4px">SBI Pension Funds Console</h2>
+      <p class="text-muted" style="margin-bottom:20px">SBI Pension Funds is authorized as a high-growth asset manager, predominantly tasked with equity market deployments and active asset oversight.</p>
+
+      <div class="stats-grid stats-grid-4 mb-24">
+        <div class="stat-card" style="border-top:3px solid var(--green-main)"><div class="label">Allocated Capital</div><div class="value">₹ 15,00,000</div></div>
+        <div class="stat-card"><div class="label">Current Portfolio Value</div><div class="value">₹ 15,92,000</div></div>
+        <div class="stat-card" style="border-top:3px solid var(--green-main)"><div class="label">Net Profit / Loss</div><div class="value text-green">+₹ 96,000 (6.40%)</div></div>
+        <div class="stat-card"><div class="label">Cash Reserves</div><div class="value">₹ 0</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:16px" class="am-grid">
+        <!-- Asset Class Breakup -->
+        <div class="card">
+          <h3 style="margin-bottom:16px">Asset Class Breakup</h3>
+          <div style="position:relative;width:160px;height:160px;margin:0 auto 16px">
+            <svg width="160" height="160" viewBox="0 0 36 36" style="transform:rotate(-90deg)">
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#4CAF50" stroke-width="3.5" stroke-dasharray="87 13"/>
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#2196F3" stroke-width="3.5" stroke-dasharray="13 87" stroke-dashoffset="-87"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div style="font-size:10px;color:var(--text-secondary)">PORTFOLIO</div>
+              <div style="font-size:14px;font-weight:800">₹15,92,000</div>
+            </div>
+          </div>
+          <div style="font-size:13px;display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#4CAF50"></span>Equity <b style="margin-left:auto">₹13,92,000</b></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#2196F3"></span>Gov Bonds <b style="margin-left:auto">₹2,04,000</b></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#FF9800"></span>Corp Debt <b style="margin-left:auto">₹0</b></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#9E9E9E"></span>Cash <b style="margin-left:auto">₹0</b></div>
+          </div>
+        </div>
+
+        <!-- Assigned Mandates -->
+        <div class="card">
+          <div class="flex-between mb-16"><h3>Assigned Mandates from Trustee</h3><a href="holdings.html" class="text-green text-sm" style="font-weight:600">Manage Positions</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mandate ID</th><th>Asset Category</th><th>Amount Allocated</th><th>Allocation Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><b>ALC101</b></td><td>Equity</td><td>₹ 15,00,000</td><td>15 May 2026</td><td><span class="badge badge-green">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-24">
+            <h3 style="margin-bottom:12px">Recent Reports Submitted</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Report</th><th>Period</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Q1 2026 Equity Performance Report</td><td>Jan – Mar 2026</td><td><span class="badge badge-green">Audited</span></td></tr>
+                  <tr><td>Q4 2025 Equity Report</td><td>Oct – Dec 2025</td><td><span class="badge badge-green">Reviewed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="mt-16 text-right"><a href="holdings.html" class="btn btn-primary btn-sm">Submit New Report →</a></div>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 RetireWise Wealth Services. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a></div></footer>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script src="../js/am-nav.js"></script>
+
+</body>
+</html>
